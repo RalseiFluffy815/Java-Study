@@ -31,11 +31,10 @@ public class Main {
             System.out.print(e + " ");
         }
         System.out.println();
+        Heap.heapSort(HeapMax);
         for(Integer e : HeapMax){
             System.out.print(e + " ");
-
         }
-        System.out.println();
 
     }
 }

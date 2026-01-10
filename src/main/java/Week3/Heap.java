@@ -16,34 +16,47 @@ public class Heap {
         int heapLen = array.length;
 
         for (int i = heapLen / 2 - 1; i >= 0; i--) {
-            int actual = i;
-
-            while (true) {
-                int left = 2 * actual + 1;
-                int rigth = 2 * actual + 2;
-                int largest = actual;
-
-                if (left < heapLen && array[left] > array[largest]) {
-                    largest = left;
-                }
-
-                if (rigth < heapLen && array[rigth] > array[largest]) {
-                    largest = rigth;
-                }
-
-
-                if (largest == actual) {
-                    break;
-                }
-                int swap = array[actual];
-                array[actual] = array[largest];
-                array[largest] = swap;
-                actual = largest;
-            }
+            Heap.goDown(array, heapLen, i);
         }
         return array;
     }
     
+    static public int[] heapSort(int[] array){
+        int size = array.length;
+        
+        for(int i = size - 1; i > 0; i--){
+            int swap = array[0];
+            array[0] = array[i];
+            array[i] = swap;
+            Heap.goDown(array, i, 0);
+        }
+        return array;
+    }
+    
+    static public int[] goDown(int[] array, int heapLen, int actual){
+        while (true) {
+            int left = 2 * actual + 1;
+            int rigth = 2 * actual + 2;
+            int largest = actual;
 
+            if (left < heapLen && array[left] > array[largest]) {
+                largest = left;
+            }
+
+            if (rigth < heapLen && array[rigth] > array[largest]) {
+                largest = rigth;
+            }
+
+
+            if (largest == actual) {
+                break;
+            }
+            int swap = array[actual];
+            array[actual] = array[largest];
+            array[largest] = swap;
+            actual = largest;
+        }
+        return array;
+    }
     
 }
